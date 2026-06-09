@@ -1,26 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* backgrounds */
+  --color-bg-primary: #F8F5F0;
+  --color-bg-secondary: #EFEBE4;
+  --color-bg-tertiary: #E8E2D9;
+
+  /* text */
+  --color-text-primary: #1A1714;
+  --color-text-secondary: #5C5651;
+  --color-text-tertiary: #9B958E;
+
+  /* brand */
+  --color-brand-dark: #1C1A17;
+  --color-brand-accent: #C8A96E;
+  --color-brand-accent-light: #F0E8D8;
+
+  /* wins system (green) */
+  --color-wins-green: #3D7A5C;
+  --color-wins-green-light: #E8F2EC;
+  --color-wins-green-border: #A8CFBC;
+
+  /* fix system (amber) */
+  --color-fix-amber: #B8781A;
+  --color-fix-amber-light: #FDF3E3;
+  --color-fix-amber-border: #E8C27A;
+
+  /* context system (slate) */
+  --color-context-slate: #4A6580;
+  --color-context-slate-light: #EBF0F5;
+  --color-context-slate-border: #A8BDD0;
+
+  /* utility */
+  --color-divider: #DDD8D0;
+
+  /* typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* spacing (8px grid) */
+  --spacing-screen-h: 20px;
+
+  /* radius */
+  --radius-card: 14px;
+  --radius-button: 12px;
+  --radius-pill: 100px;
+
+  /* shadows */
+  --shadow-card: 0px 2px 12px rgba(26, 23, 20, 0.07);
+  --shadow-card-elevated: 0px 4px 20px rgba(26, 23, 20, 0.10);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* base reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* mobile frame wrapper — flex column layout */
+.mobile-frame {
+  width: 100%;
+  max-width: 393px;
+  height: 100dvh;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-bg-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+/* screen area — takes all space above the bottom nav */
+.screen-area {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* on desktop, show a phone outline */
+@media (min-width: 500px) {
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    background-color: #0F0E0C;
+  }
+  .mobile-frame {
+    height: 852px;
+    border-radius: 48px;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 40px 80px rgba(0,0,0,0.6);
+    overflow: hidden;
+  }
+}
+
+/* scrollable screen content */
+.screen-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 24px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.screen-scroll::-webkit-scrollbar { display: none; }
+
+/* sheet overlay styles */
+.sheet-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(26, 23, 20, 0.5);
+  z-index: 50;
+}
+
+.sheet-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: 90%;
+  background-color: var(--color-bg-primary);
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  overflow-y: auto;
+  padding-bottom: 24px;
+  scrollbar-width: none;
+  z-index: 51;
+}
+.sheet-content::-webkit-scrollbar { display: none; }
+
+/* notification banner */
+.notification-banner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
 }
